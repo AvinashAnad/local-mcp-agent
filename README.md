@@ -2,13 +2,28 @@
 
 This is a fully functioning, locally hosted, private AI agent running on Ollama and Qwen! 
 
-It demonstrates how to build an autonomous agent that uses the **Model Context Protocol (MCP)** to interact with local files and tools.
+It demonstrates how to build an autonomous agent that uses the **Model Context Protocol (MCP)** to interact with local files and tools. 
 
-## Features:
-1. It uses an **MCP Server** to connect to external tools (by default, it connects to the `claude-code` repository tools).
-2. It uses a **ReAct loop** written in TypeScript to think and act autonomously.
-3. It hooks up to **Ollama** and **Qwen3.6**, completely bypassing the need for paid API keys.
-4. It streams its thought process and responses back to your terminal word-by-word.
+## The Story: Built with Antigravity
+This project was entirely conceptualized and built via a pair-programming session in **Antigravity** (Google DeepMind's agentic IDE environment). 
+
+The goal was to build a "Mini Claude Code" clone that runs locally and doesn't require paid API keys. To achieve this, we:
+1. Cloned the source code of the Anthropic Claude Code CLI (`https://github.com/AvinashAnad/claude-code`).
+2. Built the `mcp-server` package located within that repository.
+3. Created this custom Node.js/TypeScript script that connects to that exact MCP server via Stdio.
+4. Hooked the script up to a local Ollama instance (`qwen3.6:35b-mlx`).
+5. Implemented a custom `undici` global dispatcher to bypass Node's default 5-minute timeout, giving the local GPU enough time to crunch massive context windows during tool calls.
+
+By building this MCP client, we effectively extended Antigravity's capabilities by allowing it (and the user) to spawn a sub-agent that has access to all 40 specialized tools from the Claude Code architecture.
+
+## The Claude Code Tools
+By connecting to the `claude-code-explorer` MCP server, this agent gained access to 40 highly specialized tools, including:
+- **`BashTool`**: Executes shell commands with deep semantic validation, sandboxing, auto-backgrounding for long tasks, and sleep-blocking.
+- **`AgentTool`**: Used to fork, run, and manage sub-agents.
+- **`FileEditTool`**: Intelligent regex-based file replacement.
+- **`LSPTool`**: For Language Server Protocol queries.
+- **`GlobTool` & `GrepTool`**: For fast repository searching.
+- ...and dozens of others including Web Fetching, Notebook editing, and Cron scheduling.
 
 ## Setup
 
